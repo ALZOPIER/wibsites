@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="خطوة، مساحة تفاعلية لفهم الدوال ورسمها وعملياتها خطوة بخطوة.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>خُطوة | مختبر الدوال</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="خطوة، الصفحة الرئيسية"><span class="brand-mark">خ</span><span>خُطوة<small>مختبر الدوال</small></span></a>
+    <div class="student"><span class="student-dot"></span><span id="greeting">أهلًا بك في مساحة الرياضيات</span><button id="editName" class="text-button">تغيير الاسم</button></div>
+  </header>
+
+  <main id="home">
+    <section class="intro">
+      <div class="eyebrow"><span></span> مساحة هادئة للتجربة والفهم</div>
+      <h1>كل دالة لها <em>خطوة</em> توضّحها.</h1>
+      <p>اكتب دالتك، اختر ما تريد استكشافه، وشاهد العلاقة بين الحساب والرسم.</p>
+    </section>
+
+    <section class="workspace" aria-label="مختبر الدوال">
+      <div class="input-card card">
+        <div class="section-heading"><div><span class="number">01</span><h2>اكتب الدالة</h2></div><span id="hint-pill" class="hint-pill" data-help="example" tabindex="0">جرّب: x^2 - 4</span></div>
+        <label class="field-label" for="functionInput">الدالة الأولى <span>استخدم x أو t</span></label>
+        <div class="input-wrap" data-help="functionInput"><span class="fx" id="functionPrefix">f(x) =</span><input id="functionInput" autocomplete="off" spellcheck="false" dir="ltr" value="x^2 - 4" aria-label="اكتب الدالة الأولى"></div>
+        <label class="field-label second-label" for="secondInput">الدالة الثانية <span>اختيارية · مستقلة عن تحليل الأولى</span></label>
+        <div class="input-wrap secondary-wrap" data-help="secondInput"><span class="fx">g(x) =</span><input id="secondInput" autocomplete="off" spellcheck="false" dir="ltr" value="" aria-label="اكتب الدالة الثانية (اختيارية)"></div>
+        <select id="operation" hidden aria-hidden="true"><option value="">—</option><option value="+">+</option><option value="-">-</option><option value="*">*</option><option value="/">/</option></select>
+        <label class="field-label choice-label">اعرض</label>
+        <div class="choices result-selectors" id="choices" aria-label="اختر خاصية واحدة أو أكثر" data-help="results">
+          <label><input type="checkbox" value="function" checked><span>هل هي دالة؟</span></label>
+          <label><input type="checkbox" value="solve" checked><span>الحل والخطوات</span></label>
+          <label><input type="checkbox" value="domain" checked><span>النطاق</span></label>
+          <label><input type="checkbox" value="range" checked><span>المدى</span></label>
+          <label><input type="checkbox" value="vertex" checked><span>رأس المنحنى</span></label>
+          <label><input type="checkbox" value="all" id="allChoice" checked><span>كل النتائج</span></label>
+        </div>
+        <div class="keyboard" aria-label="لوحة مفاتيح رياضية">
+          <div class="key-group" aria-label="المتغيرات"><button class="wide-key" data-insert="x">x</button><button class="wide-key" data-insert="y">y</button><button class="wide-key" data-insert="y">f(x) / y</button></div><span class="key-divider" aria-hidden="true"></span>
+          <div class="key-group" aria-label="العمليات"><button data-insert="+">+</button><button data-insert="-">−</button><button data-insert="*">×</button><button data-insert="/">÷</button><button data-insert="^">أس <sup>□</sup></button></div><span class="key-divider" aria-hidden="true"></span>
+          <div class="key-group" aria-label="الأقواس والدوال الخاصة"><button data-insert="(">(</button><button data-insert=")">)</button><button data-insert="√()">√</button><button data-insert="root(3,)">ⁿ√</button><button class="wide-key" data-insert="abs()">|قيمة مطلقة|</button></div><span class="key-divider" aria-hidden="true"></span>
+          <div class="key-group" aria-label="الدوال المثلثية"><button data-insert="sin()">sin</button><button data-insert="cos()">cos</button><button data-insert="tan()">tan</button></div><span class="key-divider" aria-hidden="true"></span>
+          <div class="key-group" aria-label="اللوغاريتمات والثوابت"><button data-insert="ln()">ln</button><button data-insert="log()">log</button><button data-insert="π">π</button><button data-insert="e">e</button><button data-insert="clear" class="clear-key">مسح</button></div>
+        </div>
+        <div class="actions"><button id="drawToggle" class="primary-button">ارسم بيدك <span>✎</span></button><button id="backToEquation" class="secondary-button" hidden>اكتب دالة جديدة</button></div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </div>
+
+      <div class="graph-card card">
+        <div class="section-heading"><div><span class="number">02</span><h2>الصورة البيانية</h2></div><button id="resetView" class="icon-button" title="إعادة المحاور إلى مركزها ومقياسها الأصلي">↺ <span>إعادة ضبط المحاور</span></button></div>
+        <div class="graph-meta"><span class="legend"><i></i><span id="legendLabel">f(x)</span></span><span class="graph-instruction" id="graphInstruction">اسحب لتغيير مجال العرض · استخدم عجلة الفأرة للتقريب</span></div>
+        <div class="graph-box" data-help="canvas"><canvas id="graph" aria-label="رسم الدالة على المحورين السيني والصادي"></canvas><div class="graph-empty" id="graphEmpty">اكتب دالة صالحة لعرض رسمها</div></div>
+        <div class="graph-footer"><span id="graphStatus">المحور الأفقي: x · المحور الرأسي: y</span><span class="live-dot">مباشر</span></div>
+      </div>
+
+      <aside class="results-card card">
+        <div class="section-heading"><div><span class="number">03</span><h2>النتائج</h2></div></div>
+        <div id="results" class="results" data-help="results"><div class="empty-result"><span class="empty-icon">↗</span><strong>نتائجك ستظهر هنا</strong><p>ابدأ بدالة بسيطة مثل x^2 - 4، ثم غيّرها ولاحظ كيف يتغير الرسم.</p></div></div>
+        <details class="reference"><summary>منهج الشرح</summary><p>يراعي هذا النموذج ترتيب المفاهيم في محاضراتك: مجموعات الأعداد والمتباينات، ثم الدوال ومجالها ومداها ورسومها، وعمليات الدوال، فالدوال المثلثية والأسية واللوغاريتمية. تعرض الخصائص الدقيقة عندما تسمح صيغة الدالة بذلك.</p></details>
+      </aside>
+
+      <aside class="operation-card card" id="operationCard" data-help="operations" hidden>
+        <div class="section-heading"><div><span class="number">04</span><h2>عمليات الدوال</h2></div></div>
+        <div id="operationFacts" class="operation-facts"></div>
+        <p class="operation-note">اختر عملية لعرضها على الرسم وحساب حل ناتجها.</p>
+        <div id="operationChoices" class="operation-choices"></div>
+        <div id="operationDetails" class="operation-details"></div>
+      </aside>
+    </section>
+
+    <section class="geometry card">
+      <div class="geometry-copy"><span class="number">05</span><div><h2>استكشف الأشكال</h2><p>اختر شكلًا لعرضه على لوحة الرسم، أو ارسم مسارًا حرًا بيدك.</p></div></div>
+      <button class="multi-shape-toggle" id="multiShapeToggle" type="button" aria-pressed="false" data-help="shapes">سماح بتحديد عدة أشكال: لا</button>
+      <div class="shape-list" id="shapeList" data-help="shapes" aria-label="أشكال هندسية"></div>
+      <button class="secondary-button" id="clearDrawing">مسح الرسم</button>
+    </section>
+    <div id="contextHelp" class="context-help" role="dialog" aria-live="polite" hidden><button id="closeHelp" class="close-help" aria-label="إغلاق">×</button><strong id="helpTitle"></strong><p id="helpText"></p><div id="helpActions"></div></div>
+    <footer><span>خُطوة · تعلّم بالمحاولة</span><span>يعمل في المتصفح على الكمبيوتر والهاتف واللوحي</span></footer>
+  </main>
+
+  <dialog id="nameDialog"><form method="dialog" class="name-form"><span class="number">أهلًا بك</span><h2>كيف نناديك؟</h2><p>سنستخدم اسمك في رسالة الترحيب على هذا الجهاز.</p><input id="nameInput" maxlength="40" autocomplete="given-name" placeholder="اكتب اسمك هنا"><div class="dialog-actions"><button class="secondary-button" value="skip">تخطي</button><button class="primary-button" id="saveName" value="save">ابدأ التعلّم <span>←</span></button></div></form></dialog>
+  <script src="app.js"></script>
+  <script>if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}</script>
+</body>
+</html>
